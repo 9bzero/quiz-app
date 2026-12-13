@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { CATEGORIES, Category, Question } from './questions'
+import { gradeLabel, pickQuestions, scoreAnswers } from './quiz'
 import { Trophy, Clock, RotateCcw, ChevronRight } from 'lucide-react'
 
 type Screen = 'home' | 'quiz' | 'result'
@@ -33,7 +34,7 @@ export default function App() {
   }, [screen, timeLeft, current, showExplanation])
 
   function startQuiz(cat: Category) {
-    const shuffled = [...cat.questions].sort(() => Math.random()-0.5).slice(0,5)
+    const shuffled = pickQuestions(cat.questions, 5)
     setCategory(cat); setQuestions(shuffled); setAnswers(new Array(shuffled.length).fill(null))
     setCurrent(0); setSelected(null); setTimeLeft(TIME_PER_Q); setShowExplanation(false)
     setScreen('quiz')
@@ -44,8 +45,7 @@ export default function App() {
     setSelected(i); setShowExplanation(true)
   }
 
-  const score = answers.filter((a,i) => a === questions[i]?.correct).length
-  const pct = Math.round((score/questions.length)*100)
+  const { correct: score, percent: pct } = scoreAnswers(questions, answers)
 
   if (screen === 'home') return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
@@ -138,7 +138,7 @@ export default function App() {
         <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${pct>=80?'bg-emerald-500/20':pct>=50?'bg-amber-500/20':'bg-rose-500/20'}`}>
           <Trophy size={36} className={pct>=80?'text-emerald-400':pct>=50?'text-amber-400':'text-rose-400'}/>
         </div>
-        <h2 className="text-3xl font-bold mb-2">{pct>=80?'Excellent!':pct>=50?'Good Job!':'Keep Practicing!'}</h2>
+        <h2 className="text-3xl font-bold mb-2">{gradeLabel(pct)}</h2>
         <p className="text-slate-400 mb-8">{category?.label} · {score}/{questions.length} correct · {pct}%</p>
         <div className="space-y-2 mb-8 text-left">
           {questions.map((q,i) => (
