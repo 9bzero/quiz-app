@@ -14,6 +14,20 @@ questions, see how you did.
 - Results screen with your score and a per-question correct/incorrect list,
   then retry the category or switch to another
 
+## Accessibility
+
+- Answer with the keyboard: `1`–`4` or `A`–`D` (the shortcut is shown next
+  to every option), then `Enter` for the next question — a full quiz needs
+  no mouse and no tabbing through options against the clock. Shortcuts are
+  ignored while typing in a field and never override Ctrl/Cmd/Alt combos.
+- Screen readers hear each question's result (correct / incorrect / time
+  ran out, the right answer, and the explanation) via an `aria-live`
+  region, plus a remaining-time warning at 10s and 5s only — not every
+  second.
+- Focus moves to each new question, every control has a visible
+  `:focus-visible` ring, and `prefers-reduced-motion` disables the
+  countdown/hover transitions.
+
 ## Run it
 
 ```bash
@@ -22,7 +36,7 @@ npm run dev
 ```
 
 ```bash
-npm test        # shuffle, scoring, and question-bank sanity checks
+npm test        # shuffle, scoring, question-bank and keyboard/screen-reader checks
 npm run build   # type-check + production build into dist/
 ```
 

@@ -1,3 +1,20 @@
 @import "tailwindcss";
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; }
+
+/* Always-visible keyboard focus, even where a component forgets its ring. */
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion: the countdown bar and hover transitions become
+   instant instead of animating against the clock. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
